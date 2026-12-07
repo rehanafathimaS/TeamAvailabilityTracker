@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function App() {
   const [team, setTeam] = useState([])
   const [search, setSearch] = useState('')
@@ -11,7 +13,7 @@ function App() {
 
 useEffect(() => {
   const fetchTeam = () => {
-    fetch('http://localhost:5000/api/team')
+    fetch(`${API_URL}/api/team`)
       .then((response) => {
         if (!response.ok) throw new Error('Failed to load team data')
         return response.json()
@@ -37,7 +39,7 @@ useEffect(() => {
 
 const updateStatus = async (id, status) => {
   try {
-    const response = await fetch(`http://localhost:5000/api/team/${id}`, {
+    const response = await fetch(`${API_URL}/api/team/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json'
